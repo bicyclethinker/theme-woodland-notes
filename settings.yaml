@@ -61,6 +61,16 @@ spec:
           help: 支持站内路径（如 /resume）和完整的网页或 PDF 地址。
           value: ""
         - $formkit: checkbox
+          name: show_netease_music
+          label: 显示网易云音乐
+          value: true
+        - $formkit: text
+          name: netease_music_url
+          label: 网易云音乐个人主页地址
+          help: 从网易云音乐个人主页复制分享链接，只粘贴网址。留空时隐藏。
+          validation: url
+          value: ""
+        - $formkit: checkbox
           name: show_contact
           label: 显示联系我
           value: false
