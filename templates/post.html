@@ -15,6 +15,10 @@
     <span aria-hidden="true">/</span>
     <a th:href="@{${site.routes.archivesUri}}">归档</a>
   </nav>
+  <details class="reading-toc" data-reading-toc hidden>
+    <summary>文章目录</summary>
+    <nav aria-label="文章目录"><ol data-reading-toc-links></ol></nav>
+  </details>
   <article class="reading-card">
     <header class="article-heading">
       <h1 th:text="${post.spec.title}">文章标题</h1>
@@ -27,10 +31,6 @@
     </header>
     <img class="article-cover" th:if="${not #strings.isEmpty(post.spec.cover)}"
          th:src="${post.spec.cover}" alt="" decoding="async">
-    <details class="reading-toc" data-reading-toc hidden open>
-      <summary>文章目录</summary>
-      <nav aria-label="文章目录"><ol data-reading-toc-links></ol></nav>
-    </details>
     <div class="prose" data-reading-content th:utext="${post.content.content}"></div>
     <footer class="reading-tags" aria-labelledby="post-tags-title" th:if="${not #lists.isEmpty(post.tags)}">
       <h2 id="post-tags-title">文章标签</h2>

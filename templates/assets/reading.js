@@ -55,7 +55,15 @@ function renderArticleContents() {
     hierarchy.push({ level, item });
   }
 
+  const sidebar = window.matchMedia('(min-width: 56rem)');
+  const updateLayout = () => { contents.open = sidebar.matches; };
+  updateLayout();
+  sidebar.addEventListener('change', updateLayout);
+  contents.parentElement.classList.add('has-reading-toc');
   contents.hidden = false;
+  list.addEventListener('click', (event) => {
+    if (!sidebar.matches && event.target.closest('a')) contents.open = false;
+  });
 
   // A copied URL can point to an ID that did not exist until the directory rendered.
   let fragment;

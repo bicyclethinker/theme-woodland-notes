@@ -1,5 +1,5 @@
 .reading-toc {
-  margin-block: 0 1.6rem;
+  margin-block: 0 1rem;
   border: 1px solid var(--line);
   border-radius: .85rem;
   background: var(--wash);
@@ -21,6 +21,30 @@
 
 .reading-toc nav {
   padding: 0 .7rem .55rem;
+  max-block-size: calc(100vh - 6rem);
+  max-block-size: calc(100dvh - 6rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 56rem) {
+  .reading-page.has-reading-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(13rem, 21vw, 16rem);
+    column-gap: 1.5rem;
+    width: min(calc(100% - 4rem), 70rem);
+  }
+
+  .has-reading-toc > .breadcrumb { grid-column: 1 / -1; }
+  .has-reading-toc > article { grid-area: 2 / 1; min-width: 0; }
+  .has-reading-toc > .article-comments { grid-column: 1; min-width: 0; }
+  .has-reading-toc > .reading-toc {
+    grid-area: 2 / 2;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+    margin: 0;
+  }
 }
 
 .reading-toc ol {
