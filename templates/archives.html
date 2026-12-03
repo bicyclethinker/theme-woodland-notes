@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(head=~{::title}, content=~{::content})}">
+<head><title th:text="|文章归档 · ${site.title}|">文章归档</title></head>
+<body>
+<section class="shell inner-page" th:fragment="content" th:with="directory=${categoryFinder.listAsTree()}">
+  <header class="page-heading"><h1>文章归档</h1></header>
+  <div class="archive-layout" th:classappend="${#lists.isEmpty(directory) ? '' : 'has-directory'}">
+    <nav class="archive-category-nav" aria-labelledby="archive-categories-heading"
+         th:unless="${#lists.isEmpty(directory)}">
+      <h2 id="archive-categories-heading">按分类浏览</h2>
+      <div th:replace="~{parts/categories :: tree(${directory}, true)}"></div>
+      <a class="section-link" th:href="@{${site.routes.categoriesUri}}">分类总览</a>
+    </nav>
+    <section class="archive-timeline" aria-labelledby="archive-timeline-heading">
+      <h2 id="archive-timeline-heading">按时间浏览</h2>
+      <div th:if="${#lists.isEmpty(archives.items)}">
+        <div th:replace="~{parts/shared :: empty('归档里还没有文章。')}"></div>
+      </div>
+      <section class="archive-group" th:each="archive : ${archives.items}">
+        <h3 th:text="${archive.year}">2026</h3>
+        <ul class="archive-list">
+          <th:block th:each="month : ${archive.months}">
+            <li class="archive-entry" th:each="entry : ${month.posts}">
+              <a class="archive-post-link" th:href="@{${entry.status.permalink}}">
+                <time th:if="${entry.spec.publishTime != null}" th:datetime="${entry.spec.publishTime}"
+                      th:text="${#temporals.format(entry.spec.publishTime, 'MM.dd')}"></time>
+                <span th:text="${entry.spec.title}"></span>
+              </a>
+              <ul class="archive-tags" aria-label="文章标签" th:unless="${#lists.isEmpty(entry.tags)}">
+                <li th:each="tag : ${entry.tags}">
+                  <a class="chip" th:href="@{${tag.status.permalink}}" th:text="|# ${tag.spec.displayName}|"></a>
+                </li>
+              </ul>
+            </li>
+          </th:block>
+        </ul>
+      </section>
+      <nav th:replace="~{parts/shared :: pagination(${archives})}"></nav>
+    </section>
+  </div>
+</section>
+</body>
+</html>

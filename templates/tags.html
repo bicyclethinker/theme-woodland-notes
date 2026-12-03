@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(head=~{::title}, content=~{::content})}">
+<head><title th:text="|文章标签 · ${site.title}|">文章标签</title></head>
+<body>
+<section class="shell inner-page" th:fragment="content">
+  <header class="page-heading"><h1>文章标签</h1></header>
+  <div th:if="${#lists.isEmpty(tags)}">
+    <div th:replace="~{parts/shared :: empty('这里还没有标签。')}"></div>
+  </div>
+  <ul class="collection-grid" th:unless="${#lists.isEmpty(tags)}">
+    <li th:each="tag : ${tags}">
+      <a class="collection-link" th:href="@{${tag.status.permalink}}" th:text="|# ${tag.spec.displayName}|"></a>
+    </li>
+  </ul>
+</section>
+</body>
+</html>

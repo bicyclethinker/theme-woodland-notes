@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<article class="post-card project-card" th:fragment="card(project)"
+         th:with="status=${project['status'] ?: ''},
+                  statuses=${ {'planned':'规划中','active':'开发中','maintained':'持续维护','complete':'已完成','archived':'已归档'} },
+                  statusLabel=${statuses.get(status)},
+                  icon=${#strings.trim(project['icon'] ?: '')},
+                  cover=${#strings.trim(project['cover'] ?: '')},
+                  technologies=${(project['technologies'] ?: {}).?[#this != null && !#strings.isEmpty(#strings.trim(#this))]},
+                  repository=${#strings.trim(project['repository'] ?: '')},
+                  documentation=${#strings.trim(project['documentation'] ?: '')},
+                  website=${#strings.trim(project['website'] ?: '')},
+                  hasRepository=${repository matches webUrlPattern},
+                  hasDocumentation=${documentation matches siteLinkPattern},
+                  hasWebsite=${website matches siteLinkPattern}">
+  <img class="project-cover" th:if="${cover matches siteLinkPattern}"
+       th:src="@{${cover}}" alt="" loading="lazy" decoding="async">
+  <div class="project-card-body">
+    <header class="project-card-heading">
+      <img class="project-icon" th:if="${icon matches siteLinkPattern}"
+           th:src="@{${icon}}" alt="" width="40" height="40" loading="lazy">
+      <h2 th:text="${#strings.trim(project['name'])}"></h2>
+      <div class="project-badges" th:if="${statusLabel != null || project['featured'] == true}">
+        <span class="project-featured" th:if="${project['featured'] == true}">精选</span>
+        <span class="project-status" th:if="${statusLabel != null}"
+              th:attr="data-status=${status}" th:text="${statusLabel}"></span>
+      </div>
+    </header>
+    <p class="project-description" th:unless="${#strings.isEmpty(#strings.trim(project['description'] ?: ''))}"
+       th:text="${project['description']}"></p>
+    <ul class="project-technologies" aria-label="技术栈" th:unless="${#lists.isEmpty(technologies)}">
+      <li th:each="technology : ${technologies}" th:text="${#strings.trim(technology)}"></li>
+    </ul>
+    <ul class="project-links" aria-label="项目链接" th:if="${hasRepository || hasDocumentation || hasWebsite}">
+      <li th:if="${hasRepository}">
+        <a th:replace="~{parts/project-card :: actionLink(${repository}, 'GitHub 仓库')}"></a>
+      </li>
+      <li th:if="${hasDocumentation}">
+        <a th:replace="~{parts/project-card :: actionLink(${documentation}, '项目文档')}"></a>
+      </li>
+      <li th:if="${hasWebsite}">
+        <a th:replace="~{parts/project-card :: actionLink(${website}, '在线体验')}"></a>
+      </li>
+    </ul>
+  </div>
+</article>
+<a th:fragment="actionLink(url, label)" th:with="external=${url matches webUrlPattern}"
+   th:href="@{${url}}" th:target="${external ? '_blank' : null}"
+   th:rel="${external ? 'noopener noreferrer' : null}"
+   th:aria-label="${external ? label + '（在新标签页打开）' : null}">
+  <span th:text="${label}"></span>
+  <span aria-hidden="true" th:if="${external}">↗</span>
+</a>
+</body>
+</html>

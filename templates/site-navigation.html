@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(head=~{::navigationHead}, content=~{::content})}">
+<head>
+  <th:block th:fragment="navigationHead">
+    <title th:text="|${singlePage.spec.title ?: '网站导航'} · ${site.title}|">网站导航 · 林间小记</title>
+    <link rel="stylesheet" th:href="@{/assets/site-navigation.css(v=${theme.spec.version})}">
+  </th:block>
+</head>
+<body>
+<section class="shell inner-page site-directory" th:fragment="content"
+         th:with="menuName=${theme.config.navigation?.menu_name ?: 'woodland-site-navigation'},
+                  menus=${menuFinder.getByNames({menuName})},
+                  directory=${#lists.isEmpty(menus) ? null : menus[0]},
+                  visibleItems=${(directory?.menuItems ?: {}).?[#annotations.getOrDefault(#this, 'woodland-notes/directory-visibility', 'show') != 'hide']},
+                  directoryLinkPattern='(?i)(?:https?://[^/?#\s\x5c]+(?:[/?#][^\s\x5c]*)?|(?:mailto:|tel:)[^\s\x5c]+|(?![a-z0-9+.-]+:)[^\s\x5c]+)'">
+  <header class="site-directory-heading">
+    <div class="site-directory-heading-body">
+      <h1 th:text="${singlePage.spec.title ?: '网站导航'}">网站导航</h1>
+      <div class="prose site-directory-intro" th:if="${not #strings.isEmpty(singlePage.content?.content)}"
+           th:utext="${singlePage.content.content}"></div>
+    </div>
+    <img class="site-directory-cover" th:src="${singlePage.spec.cover ?: #theme.assets('/hero.webp')}"
+         width="1536" height="1024" alt="">
+  </header>
+
+  <nav th:unless="${#lists.isEmpty(visibleItems)}" aria-label="网站链接">
+    <ul th:replace="~{site-navigation :: siteLinks(${visibleItems}, false)}"></ul>
+  </nav>
+  <th:block th:if="${#lists.isEmpty(visibleItems)}">
+    <div th:replace="~{parts/shared :: empty('这里还没有导航项目。')}"></div>
+  </th:block>
+</section>
+
+<ul class="site-directory-links" th:fragment="siteLinks(items, nested)"
+    th:classappend="${nested ? 'site-directory-links-nested' : ''}">
+  <th:block th:each="item : ${items}"
+            th:with="name=${item.status?.displayName},
+                     href=${#strings.trim(item.status?.href ?: '')},
+                     target=${item.spec.target?.value},
+                     icon=${#strings.trim(#annotations.getOrDefault(item, 'woodland-notes/directory-icon', ''))},
+                     description=${#annotations.getOrDefault(item, 'woodland-notes/directory-description', '')},
+                     children=${(item.children ?: {}).?[#annotations.getOrDefault(#this, 'woodland-notes/directory-visibility', 'show') != 'hide']},
+                     group=${not #lists.isEmpty(children)},
+                     linked=${href != '#' && href matches directoryLinkPattern && not #strings.isEmpty(name)}">
+    <li class="site-directory-item" th:if="${linked || group}"
+        th:classappend="${group ? 'site-directory-group' : ''}">
+      <a class="site-directory-link" th:if="${linked}" th:href="@{${href}}" th:target="${target}"
+         th:rel="${target == '_blank' ? 'noopener noreferrer' : null}"
+         th:aria-label="${target == '_blank' ? name + '（在新标签页打开）' : null}">
+        <span th:replace="~{site-navigation :: itemLabel(${name}, ${description}, ${icon})}"></span>
+        <span class="site-directory-link-arrow" aria-hidden="true" th:text="${target == '_blank' ? '↗' : '→'}"></span>
+      </a>
+      <div class="site-directory-group-name" th:if="${group && not linked && not #strings.isEmpty(name)}">
+        <span th:replace="~{site-navigation :: itemLabel(${name}, ${description}, ${icon})}"></span>
+      </div>
+      <th:block th:if="${group}">
+        <ul th:replace="~{site-navigation :: siteLinks(${children}, true)}"></ul>
+      </th:block>
+    </li>
+  </th:block>
+</ul>
+<span class="site-directory-item-label" th:fragment="itemLabel(name, description, icon)">
+  <img class="site-directory-icon" th:if="${icon matches siteLinkPattern}"
+       th:src="@{${icon}}" width="36" height="36" alt="" loading="lazy">
+  <span class="site-directory-item-copy">
+    <span class="site-directory-link-name" th:text="${name}"></span>
+    <span class="site-directory-description" th:unless="${#strings.isEmpty(#strings.trim(description))}"
+          th:text="${description}"></span>
+  </span>
+</span>
+</body>
+</html>

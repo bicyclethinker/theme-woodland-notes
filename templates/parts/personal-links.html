@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="quickLinks" th:with="profile=${theme.config.profile}">
+  <th:block th:if="${profile != null && profile['enabled'] != false}">
+    <th:block th:with="github=${#strings.trim(profile['github_url'] ?: '')},
+                       resume=${#strings.trim(profile['resume_url'] ?: '')},
+                       email=${#strings.trim(profile['contact_email'] ?: '')},
+                       showGithub=${profile['show_github'] != false && github matches webUrlPattern},
+                       showResume=${profile['show_resume'] != false && resume matches siteLinkPattern},
+                       showContact=${profile['show_contact'] == true && email matches '(?i)[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+'},
+                       resumeExternal=${resume matches webUrlPattern}">
+      <nav class="hero-quick-links" aria-label="个人快捷入口" th:if="${showGithub || showResume || showContact}">
+        <ul>
+          <li th:if="${showGithub}">
+            <a th:href="${github}" target="_blank" rel="noopener noreferrer" aria-label="GitHub（在新标签页打开）">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 20v-2.5c-3 .7-3.5-1-4.5-2m11.5 4.5v-3a3 3 0 0 0-.8-2.1c2.6-.3 5.3-1.3 5.3-5.8a4.6 4.6 0 0 0-1.3-3.2 4.1 4.1 0 0 0-.1-3.1s-1-.3-3.3 1.2a12.1 12.1 0 0 0-6 0C7 2.5 6 2.8 6 2.8a4.1 4.1 0 0 0-.1 3.1A4.6 4.6 0 0 0 4.6 9c0 4.5 2.7 5.5 5.3 5.8a3 3 0 0 0-.8 2.1V20"/></svg>
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li th:if="${showResume}">
+            <a th:href="@{${resume}}" th:target="${resumeExternal ? '_blank' : null}"
+               th:rel="${resumeExternal ? 'noopener noreferrer' : null}"
+               th:aria-label="${resumeExternal ? '个人简历（在新标签页打开）' : null}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>
+              个人简历 <span aria-hidden="true" th:if="${resumeExternal}">↗</span>
+            </a>
+          </li>
+          <li th:if="${showContact}">
+            <a th:href="|mailto:${email}|">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              联系我
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </th:block>
+  </th:block>
+</th:block>
+</body>
+</html>

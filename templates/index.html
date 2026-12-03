@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(head=null, content=~{::content})}">
+<head><title th:text="${site.title ?: '林间小记'}">林间小记</title></head>
+<body>
+<th:block th:fragment="content" th:with="showHero=${posts.first && theme.config.home?.show_hero != false}">
+  <section class="hero" th:if="${showHero}">
+    <picture class="hero-picture">
+      <source media="(max-width: 660px)" th:if="${#strings.isEmpty(theme.config.home?.hero_image)}"
+              th:srcset="@{/assets/hero-mobile.webp}">
+      <img th:src="${theme.config.home?.hero_image ?: #theme.assets('/hero.webp')}"
+           alt="" width="1536" height="1024" fetchpriority="high">
+    </picture>
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <h1><span th:text="${theme.config.home?.title_first ?: '在林间，'}">在林间，</span>
+          <span th:text="${theme.config.home?.title_second ?: '慢慢写。'}">慢慢写。</span></h1>
+        <p th:text="${theme.config.home?.description ?: '沿着林间小径，收集日常里的光。'}">沿着林间小径，收集日常里的光。</p>
+        <a class="hero-link" href="#journal">探索手记 <span aria-hidden="true">↓</span></a>
+        <th:block th:replace="~{parts/personal-links :: quickLinks}"></th:block>
+      </div>
+    </div>
+  </section>
+  <section class="shell journal" id="journal" aria-labelledby="journal-heading">
+    <header class="section-heading">
+      <div class="section-title">
+        <span class="section-icon"><svg th:replace="~{parts/shared :: leaf}"></svg></span>
+        <h2 id="journal-heading" th:if="${showHero}">林间手记</h2>
+        <h1 id="journal-heading" th:unless="${showHero}">林间手记</h1>
+      </div>
+      <a class="section-link" th:href="@{${site.routes.archivesUri}}">全部归档 <span aria-hidden="true">↗</span></a>
+    </header>
+    <th:block th:unless="${#lists.isEmpty(posts.items)}">
+      <div th:replace="~{parts/journal :: cards(${posts.items}, ${theme.config.home?.show_post_tags != false})}"></div>
+    </th:block>
+    <div th:if="${#lists.isEmpty(posts.items)}">
+      <div th:replace="~{parts/shared :: empty('林间还没有新手记。')}"></div>
+    </div>
+    <nav th:replace="~{parts/shared :: pagination(${posts})}"></nav>
+  </section>
+</th:block>
+</body>
+</html>

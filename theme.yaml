@@ -1,0 +1,21 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: theme-woodland-notes
+spec:
+  displayName: 林间小记
+  author:
+    name: Woodland Notes
+  description: 以手绘林野、天空与小黑猫为灵感的中文博客主题。
+  settingName: woodland-notes-setting
+  configMapName: woodland-notes-config
+  version: "1.4.1"
+  requires: ">=2.27.3"
+  customTemplates:
+    page:
+      - name: 项目作品集
+        description: 展示主题设置中管理的个人项目。
+        file: projects.html
+      - name: 网站导航
+        description: 展示在 Halo 菜单中管理的网站和项目链接。
+        file: site-navigation.html

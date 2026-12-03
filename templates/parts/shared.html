@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:halo="https://www.halo.run"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header class="site-header" th:fragment="header" data-header>
+  <div class="shell header-inner">
+    <a class="brand" th:href="@{/}">
+      <img class="brand-mark" th:src="${site.logo ?: #theme.assets('/cat.svg')}" width="37" height="37" alt="">
+      <span th:text="${site.title ?: '林间小记'}">林间小记</span>
+    </a>
+    <nav class="primary-nav" id="primary-nav" aria-label="主导航" th:with="menu=${menuFinder.getPrimary()}">
+      <ul class="navigation" th:if="${menu == null || #lists.isEmpty(menu.menuItems)}">
+        <li><a th:href="@{/}">首页</a></li>
+        <li><a th:href="@{${site.routes.archivesUri}}">归档</a></li>
+        <li><a th:href="@{${site.routes.categoriesUri}}">分类</a></li>
+        <li><a th:href="@{${site.routes.tagsUri}}">标签</a></li>
+      </ul>
+      <ul class="navigation" th:unless="${menu == null || #lists.isEmpty(menu.menuItems)}"
+          th:insert="~{parts/shared :: menuItems(${menu.menuItems})}"></ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-button search-button" type="button" aria-label="搜索文章" data-search
+              th:if="${pluginFinder.available('PluginSearchWidget')}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.9"/><path d="m15 15 4 4"/></svg>
+      </button>
+      <button class="icon-button scheme-button" type="button" data-scheme aria-label="切换到深色模式" aria-pressed="false">
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 14a8 8 0 0 1-9.7-9.7A8 8 0 1 0 19.7 14Z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <details class="account-menu" data-account
+               th:with="accountUser=${#authentication != null ? contributorFinder.getContributor(#authentication.name) : null}">
+        <summary class="icon-button account-trigger" aria-label="账户菜单">
+          <img sec:authorize="isAuthenticated()" th:if="${not #strings.isEmpty(accountUser?.avatar)}"
+               th:src="${accountUser.avatar}" alt="" width="32" height="32">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8.5" r="3.2"/>
+            <path d="M5.6 19v-1a3.8 3.8 0 0 1 3.8-3.8h5.2a3.8 3.8 0 0 1 3.8 3.8v1"/>
+          </svg>
+        </summary>
+        <div class="account-panel">
+          <th:block sec:authorize="isAuthenticated()">
+            <p class="account-name" th:if="${not #strings.isEmpty(accountUser?.displayName)}"
+               th:text="${accountUser.displayName}"></p>
+            <a th:href="@{/uc}">个人中心</a>
+          </th:block>
+          <a sec:authorize="isAnonymous()" th:href="@{/login}">登录</a>
+          <a th:href="@{/console}">管理后台</a>
+          <a sec:authorize="isAuthenticated()" th:href="@{/logout}">退出登录</a>
+        </div>
+      </details>
+      <button class="icon-button menu-button" type="button" aria-label="打开菜单" aria-controls="primary-nav" aria-expanded="false" data-menu>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<th:block th:fragment="menuItems(items)">
+  <li th:each="item : ${items}" th:classappend="${#lists.isEmpty(item.children) ? '' : 'has-children'}">
+    <a th:href="@{${item.status.href}}" th:target="${item.spec.target?.value}"
+       th:rel="${item.spec.target?.value == '_blank' ? 'noopener noreferrer' : null}"
+       th:text="${item.status.displayName}">导航</a>
+    <button class="submenu-button" type="button" aria-label="展开子菜单" aria-expanded="false" data-submenu
+            th:unless="${#lists.isEmpty(item.children)}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <ul class="submenu" th:unless="${#lists.isEmpty(item.children)}"
+        th:insert="~{parts/shared :: menuItems(${item.children})}"></ul>
+  </li>
+</th:block>
+
+<footer class="site-footer" th:fragment="footer">
+  <div class="shell footer-inner">
+    <a class="brand footer-brand" th:href="@{/}">
+      <img class="brand-mark" th:src="@{/assets/cat.svg}" width="33" height="33" alt="">
+      <span th:text="${site.title ?: '林间小记'}">林间小记</span>
+    </a>
+    <a class="back-top" href="#main-content">回到顶部 <span aria-hidden="true">↑</span></a>
+  </div>
+  <halo:footer />
+</footer>
+
+<svg class="leaf-icon" th:fragment="leaf" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M4 18c2.2-5.4 5-7.9 11-10.5M7 15.5C4 9.7 8.6 4.4 20 4c.1 9.1-5.5 14.4-13 11.5Z"/>
+</svg>
+
+<nav class="pagination" aria-label="分页" th:fragment="pagination(result)"
+     th:if="${result.hasPrevious() || result.hasNext()}">
+  <a th:if="${result.hasPrevious()}" th:href="@{${result.prevUrl}}">← 上一页</a>
+  <span th:text="|${result.page} / ${result.totalPages}|">1 / 2</span>
+  <a th:if="${result.hasNext()}" th:href="@{${result.nextUrl}}">下一页 →</a>
+</nav>
+
+<div class="empty-state" th:fragment="empty(message)">
+  <img th:src="@{/assets/cat.svg}" alt="" width="46" height="46">
+  <p th:text="${message}">这里还没有内容。</p>
+</div>
+</body>
+</html>

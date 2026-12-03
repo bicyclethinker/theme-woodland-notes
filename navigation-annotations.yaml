@@ -1,0 +1,30 @@
+apiVersion: v1alpha1
+kind: AnnotationSetting
+metadata:
+  name: woodland-notes-directory-fields
+spec:
+  targetRef:
+    group: ""
+    kind: MenuItem
+  formSchema:
+    - $formkit: attachment
+      name: woodland-notes/directory-icon
+      label: 网站导航图标
+      accepts:
+        - image/*
+      multiple: false
+      value: ""
+    - $formkit: textarea
+      name: woodland-notes/directory-description
+      label: 网站导航简介
+      value: ""
+    - $formkit: select
+      name: woodland-notes/directory-visibility
+      label: 网站导航显示状态
+      help: 隐藏此菜单项时，网站导航页同时隐藏它的下级项目。
+      value: show
+      options:
+        - label: 显示
+          value: show
+        - label: 隐藏
+          value: hide

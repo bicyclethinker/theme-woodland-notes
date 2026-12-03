@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:halo="https://www.halo.run"
+      th:fragment="html(head, content)" data-color-scheme="auto"
+      th:attr="data-palette=${theme.config.appearance?.palette ?: 'forest'}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:if="${head == null}" th:text="${site.title ?: '林间小记'}">林间小记</title>
+  <th:block th:if="${head != null}"><th:block th:replace="${head}"></th:block></th:block>
+  <link rel="icon" th:href="${site.favicon ?: #theme.assets('/cat.svg')}">
+  <link rel="stylesheet" th:href="@{/assets/woodland.css(v=${theme.spec.version})}">
+  <link rel="stylesheet" th:href="@{/assets/account.css(v=${theme.spec.version})}">
+  <link rel="stylesheet" th:href="@{/assets/categories.css(v=${theme.spec.version})}">
+  <script th:src="@{/assets/color.js(v=${theme.spec.version})}"></script>
+  <script defer th:src="@{/assets/woodland.js(v=${theme.spec.version})}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header th:replace="~{parts/shared :: header}"></header>
+  <main id="main-content" tabindex="-1"
+        th:with="webUrlPattern='(?i)https?://[^/?#\s\x5c]+(?:[/?#][^\s\x5c]*)?',
+                 siteLinkPattern='(?i)(?:https?://[^/?#\s\x5c]+(?:[/?#][^\s\x5c]*)?|/(?!/)[^\s\x5c]*)'">
+    <th:block th:replace="${content}"></th:block>
+  </main>
+  <footer th:replace="~{parts/shared :: footer}"></footer>
+</body>
+</html>

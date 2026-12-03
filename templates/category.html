@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(head=~{::title}, content=~{::content})}">
+<head><title th:text="|${category.spec.displayName} · ${site.title}|">分类</title></head>
+<body>
+<section class="shell inner-page" th:fragment="content"
+         th:with="branch=${categoryFinder.listAsTree(category.metadata.name)}">
+  <nav class="breadcrumb category-breadcrumb" aria-label="分类路径">
+    <a th:href="@{${site.routes.categoriesUri}}">文章分类</a>
+    <th:block th:each="ancestor : ${categoryFinder.getBreadcrumbs(category.metadata.name)}">
+      <th:block th:if="${ancestor.metadata.name != category.metadata.name}">
+        <span aria-hidden="true">/</span>
+        <a th:href="@{${ancestor.status.permalink}}" th:text="${ancestor.spec.displayName}"></a>
+      </th:block>
+    </th:block>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page" th:text="${category.spec.displayName}"></span>
+  </nav>
+  <header class="page-heading">
+    <h1 th:text="${category.spec.displayName}"></h1>
+    <p th:if="${not #strings.isEmpty(category.spec.description)}" th:text="${category.spec.description}"></p>
+  </header>
+  <nav class="category-children" aria-labelledby="category-children-title"
+       th:if="${not #lists.isEmpty(branch) && not #lists.isEmpty(branch[0].children)}">
+    <h2 id="category-children-title">子分类</h2>
+    <ul th:replace="~{parts/categories :: tree(${branch[0].children}, true)}"></ul>
+  </nav>
+  <section aria-labelledby="category-posts-title">
+    <h2 id="category-posts-title" class="category-content-title"
+        th:text="|分类文章 · 共 ${posts.total} 篇|">分类文章</h2>
+    <th:block th:unless="${#lists.isEmpty(posts.items)}">
+      <div th:replace="~{parts/journal :: cards(${posts.items}, false)}"></div>
+    </th:block>
+    <div th:if="${#lists.isEmpty(posts.items)}">
+      <div th:replace="~{parts/shared :: empty('这里还没有文章。')}"></div>
+    </div>
+    <nav th:replace="~{parts/shared :: pagination(${posts})}"></nav>
+  </section>
+</section>
+</body>
+</html>

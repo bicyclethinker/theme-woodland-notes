@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(head=~{::projectHead}, content=~{::content})}">
+<head>
+  <th:block th:fragment="projectHead">
+    <title th:text="|${singlePage.spec.title ?: '我的项目'} · ${site.title}|">我的项目 · 林间小记</title>
+    <link rel="stylesheet" th:href="@{/assets/projects.css(v=${theme.spec.version})}">
+  </th:block>
+</head>
+<body>
+<section class="shell inner-page project-page" th:fragment="content"
+         th:with="projects=${(theme.config.portfolio?.items ?: {}).?[#this != null && #this['enabled'] != false && !#strings.isEmpty(#strings.trim(#this['name'] ?: ''))]}">
+  <header class="page-heading project-heading">
+    <h1>我的项目</h1>
+    <p>从想法到实现，从代码到实际运行。<br>记录一些正在构建和已经完成的项目。</p>
+  </header>
+  <div class="project-grid" th:unless="${#lists.isEmpty(projects)}">
+    <th:block th:each="project : ${projects}">
+      <article th:replace="~{parts/project-card :: card(${project})}"></article>
+    </th:block>
+  </div>
+  <th:block th:if="${#lists.isEmpty(projects)}">
+    <div th:replace="~{parts/shared :: empty('目前还没有公开的项目。')}"></div>
+  </th:block>
+</section>
+</body>
+</html>
