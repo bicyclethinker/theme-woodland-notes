@@ -32,6 +32,12 @@ const navigation = header?.querySelector('.primary-nav');
 const accountMenu = header?.querySelector('[data-account]');
 const accountTrigger = accountMenu?.querySelector('summary');
 const mobile = matchMedia('(max-width: 780px)');
+const categoryBrowser = document.querySelector('[data-category-browser]');
+if (categoryBrowser) {
+  const setCategoryLayout = () => { categoryBrowser.open = !mobile.matches; };
+  setCategoryLayout();
+  mobile.addEventListener('change', setCategoryLayout);
+}
 
 function setMenu(open) {
   menuButton?.setAttribute('aria-expanded', String(open));

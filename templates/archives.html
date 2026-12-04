@@ -4,14 +4,9 @@
 <head><title th:text="|文章归档 · ${site.title}|">文章归档</title></head>
 <body>
 <section class="shell inner-page" th:fragment="content" th:with="directory=${categoryFinder.listAsTree()}">
-  <header class="page-heading"><h1>文章归档</h1></header>
+  <header class="page-heading"><h1>全部归档</h1></header>
   <div class="archive-layout" th:classappend="${#lists.isEmpty(directory) ? '' : 'has-directory'}">
-    <nav class="archive-category-nav" aria-labelledby="archive-categories-heading"
-         th:unless="${#lists.isEmpty(directory)}">
-      <h2 id="archive-categories-heading">按分类浏览</h2>
-      <div th:replace="~{parts/categories :: tree(${directory}, true)}"></div>
-      <a class="section-link" th:href="@{${site.routes.categoriesUri}}">分类总览</a>
-    </nav>
+    <nav th:replace="~{parts/categories :: browse(${directory}, ${null})}"></nav>
     <section class="archive-timeline" aria-labelledby="archive-timeline-heading">
       <h2 id="archive-timeline-heading">按时间浏览</h2>
       <div th:if="${#lists.isEmpty(archives.items)}">

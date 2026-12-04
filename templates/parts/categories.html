@@ -1,18 +1,30 @@
 <!doctype html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <body>
-<!-- CategoryTreeVo.children 已按 Halo 的分类层级组织。 -->
-<ul class="category-tree" th:fragment="tree(items, compact)"
+<nav class="archive-category-nav" aria-label="按分类浏览" th:fragment="browse(items, active)"
+     th:unless="${#lists.isEmpty(items)}">
+  <details data-category-browser open>
+    <summary>按分类浏览</summary>
+    <a class="category-tree-link category-all" th:href="@{${site.routes.archivesUri}}"
+       th:attr="aria-current=${active == null ? 'page' : null}">全部归档</a>
+    <ul th:replace="~{parts/categories :: tree(${items}, true, ${active}, false)}"></ul>
+    <a class="section-link" th:href="@{${site.routes.categoriesUri}}">查看分类总览</a>
+  </details>
+</nav>
+<ul class="category-tree" th:fragment="tree(items, compact, active, covers)"
     th:classappend="${compact ? 'category-tree-compact' : ''}">
-  <li th:each="entry : ${items}">
-    <a class="category-tree-link" th:href="@{${entry.status.permalink}}">
+  <li th:each="entry, row : ${items}">
+    <a class="category-tree-link" th:href="@{${entry.status.permalink}}"
+       th:attr="aria-current=${entry.metadata.name == active ? 'page' : null}">
+      <img th:if="${covers}" class="category-cover" alt="" width="480" height="120" loading="lazy" decoding="async"
+           th:src="${#strings.isEmpty(entry.spec.cover) ? #theme.assets('/cover-' + ((row.index % 3) + 1) + '.webp') : entry.spec.cover}">
       <span class="category-tree-name" th:text="${entry.spec.displayName}"></span>
       <span class="category-tree-count" th:text="|${entry.postCount} 篇|"></span>
     </a>
     <p class="category-tree-description" th:if="${not compact && not #strings.isEmpty(entry.spec.description)}"
        th:text="${entry.spec.description}"></p>
     <th:block th:unless="${#lists.isEmpty(entry.children)}">
-      <ul th:replace="~{parts/categories :: tree(${entry.children}, ${compact})}"></ul>
+      <ul th:replace="~{parts/categories :: tree(${entry.children}, ${compact}, ${active}, false)}"></ul>
     </th:block>
   </li>
 </ul>
