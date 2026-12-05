@@ -217,6 +217,35 @@ html:not([data-js]) .has-children:hover > .submenu { display: block; }
 }
 .hero-link:hover { background: #21482d; transform: translateY(-2px); }
 .hero-link span { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #ffffff24; }
+.hero-quick-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .9rem;
+  margin: .45rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-quick-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .35rem;
+  color: #264b34;
+  font-size: .92rem;
+  font-weight: 650;
+  transition: color .18s ease, transform .18s ease;
+}
+.hero-quick-links a:hover { color: #163524; text-decoration: underline; text-underline-offset: .25em; transform: translateY(-1px); }
+.hero-quick-links svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .journal { padding-block: 3.5rem 4.2rem; scroll-margin-block-start: 1rem; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: space-between; padding-bottom: 1.35rem; margin-bottom: 1.55rem; border-bottom: 1px solid var(--line); }

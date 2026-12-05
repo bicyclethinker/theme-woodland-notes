@@ -35,6 +35,40 @@ spec:
           name: show_post_tags
           label: 显示首页文章标签
           value: true
+    - group: profile
+      label: 首页快捷入口
+      formSchema:
+        - $formkit: checkbox
+          name: enabled
+          label: 启用首页快捷入口
+          value: true
+        - $formkit: checkbox
+          name: show_github
+          label: 显示 GitHub
+          value: true
+        - $formkit: text
+          name: github_url
+          label: GitHub 主页地址
+          validation: url
+          value: ""
+        - $formkit: checkbox
+          name: show_resume
+          label: 显示个人简历
+          value: true
+        - $formkit: text
+          name: resume_url
+          label: 个人简历地址
+          help: 支持站内路径（如 /resume）和完整的网页或 PDF 地址。
+          value: ""
+        - $formkit: checkbox
+          name: show_contact
+          label: 显示联系我
+          value: false
+        - $formkit: email
+          name: contact_email
+          label: 公开联系邮箱
+          validation: email
+          value: ""
     - group: appearance
       label: 外观
       formSchema:
@@ -49,6 +83,89 @@ spec:
               value: sky
             - label: 暮色浅紫
               value: dusk
+    - group: portfolio
+      label: 项目作品集
+      formSchema:
+        - $formkit: array
+          name: items
+          label: 项目列表
+          value: []
+          addLabel: 新增项目
+          emptyText: 还没有项目
+          itemLabels:
+            - type: text
+              label: $value.name
+          children:
+            - $formkit: text
+              name: name
+              label: 项目名称
+              validation: required
+              value: ""
+            - $formkit: textarea
+              name: description
+              label: 项目简介
+              value: ""
+            - $formkit: attachment
+              name: icon
+              label: 项目图标
+              accepts:
+                - image/*
+              multiple: false
+              value: ""
+            - $formkit: attachment
+              name: cover
+              label: 项目封面
+              accepts:
+                - image/*
+              multiple: false
+              value: ""
+            - $formkit: list
+              name: technologies
+              label: 技术栈
+              addLabel: 添加技术
+              value: []
+              children:
+                - $formkit: text
+                  index: "$index"
+                  validation: required
+            - $formkit: select
+              name: status
+              label: 项目状态
+              placeholder: 选择状态
+              clearable: true
+              value: ""
+              options:
+                - label: 规划中
+                  value: planned
+                - label: 开发中
+                  value: active
+                - label: 持续维护
+                  value: maintained
+                - label: 已完成
+                  value: complete
+                - label: 已归档
+                  value: archived
+            - $formkit: text
+              name: repository
+              label: GitHub 仓库地址
+              validation: url
+              value: ""
+            - $formkit: text
+              name: documentation
+              label: 项目文档地址
+              value: ""
+            - $formkit: text
+              name: website
+              label: 在线体验地址
+              value: ""
+            - $formkit: checkbox
+              name: featured
+              label: 标为精选项目
+              value: false
+            - $formkit: checkbox
+              name: enabled
+              label: 展示此项目
+              value: true
     - group: navigation
       label: 网站导航
       formSchema:

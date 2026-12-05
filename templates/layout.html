@@ -17,7 +17,11 @@
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   <header th:replace="~{parts/shared :: header}"></header>
-  <main id="main-content" tabindex="-1"><th:block th:replace="${content}"></th:block></main>
+  <main id="main-content" tabindex="-1"
+        th:with="webUrlPattern='(?i)https?://[^/?#\s\x5c]+(?:[/?#][^\s\x5c]*)?',
+                 siteLinkPattern='(?i)(?:https?://[^/?#\s\x5c]+(?:[/?#][^\s\x5c]*)?|/(?!/)[^\s\x5c]*)'">
+    <th:block th:replace="${content}"></th:block>
+  </main>
   <footer th:replace="~{parts/shared :: footer}"></footer>
 </body>
 </html>

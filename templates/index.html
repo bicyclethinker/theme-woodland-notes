@@ -17,6 +17,7 @@
           <span th:text="${theme.config.home?.title_second ?: '慢慢写。'}">慢慢写。</span></h1>
         <p th:text="${theme.config.home?.description ?: '沿着林间小径，收集日常里的光。'}">沿着林间小径，收集日常里的光。</p>
         <a class="hero-link" href="#journal">探索手记 <span aria-hidden="true">↓</span></a>
+        <th:block th:replace="~{parts/personal-links :: quickLinks}"></th:block>
       </div>
     </div>
   </section>

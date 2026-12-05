@@ -78,6 +78,17 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.site-directory-item-label { display: flex; min-width: 0; align-items: center; gap: .65rem; }
+.site-directory-item-copy { display: grid; min-width: 0; gap: .18rem; }
+.site-directory-icon { flex: none; object-fit: contain; border-radius: .45rem; }
+.site-directory-description {
+  color: var(--muted);
+  font-size: .86rem;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
 
 .site-directory-link-arrow {
   display: grid;
