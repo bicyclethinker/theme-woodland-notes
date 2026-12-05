@@ -257,6 +257,25 @@ html:not([data-js]) .has-children:hover > .submenu { display: block; }
   font-size: .91rem;
   overflow-wrap: anywhere;
 }
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .4rem;
+  max-width: 100%;
+  margin: .15rem 0 .35rem;
+  padding: 0;
+  list-style: none;
+  font-size: .82rem;
+}
+.card-tags li { min-width: 0; max-width: 100%; }
+.card-tags .chip {
+  min-height: 34px;
+  gap: .3em;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.card-tags .chip:hover { background: var(--wash); }
 .card-more { margin-top: auto; }
 .pagination { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 2rem; }
 .pagination a, .pagination span { display: inline-flex; min-height: 44px; padding: .45rem .85rem; align-items: center; }
@@ -378,6 +397,9 @@ html:not([data-js]) .has-children:hover > .submenu { display: block; }
 }
 @media (max-width: 460px) {
   .post-grid, .collection-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .card-tags .chip { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

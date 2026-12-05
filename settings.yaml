@@ -5,7 +5,7 @@ metadata:
 spec:
   forms:
     - group: home
-      label: 首页首屏
+      label: 首页
       formSchema:
         - $formkit: checkbox
           name: show_hero
@@ -31,6 +31,10 @@ spec:
           help: 留空时使用主题自带的林间插画。
           accepts:
             - image/*
+        - $formkit: checkbox
+          name: show_post_tags
+          label: 显示首页文章标签
+          value: true
     - group: appearance
       label: 外观
       formSchema:

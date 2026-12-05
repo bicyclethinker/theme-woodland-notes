@@ -7,7 +7,7 @@
     <p th:if="${not #strings.isEmpty(description)}" th:text="${description}"></p>
   </header>
   <th:block th:unless="${#lists.isEmpty(result.items)}">
-    <div th:replace="~{parts/journal :: cards(${result.items})}"></div>
+    <div th:replace="~{parts/journal :: cards(${result.items}, false)}"></div>
   </th:block>
   <div th:if="${#lists.isEmpty(result.items)}">
     <div th:replace="~{parts/shared :: empty('这里还没有文章。')}"></div>
@@ -15,7 +15,7 @@
   <nav th:replace="~{parts/shared :: pagination(${result})}"></nav>
 </section>
 
-<div class="post-grid" th:fragment="cards(items)">
+<div class="post-grid" th:fragment="cards(items, showTags)">
   <article class="post-card" th:each="entry, row : ${items}">
     <a class="card-art" tabindex="-1" th:href="@{${entry.status.permalink}}" th:aria-label="${entry.spec.title}">
       <img th:if="${not #strings.isEmpty(entry.spec.cover)}" th:src="${entry.spec.cover}"
@@ -36,6 +36,14 @@
       <h3 class="card-title"><a th:href="@{${entry.status.permalink}}" th:text="${entry.spec.title}">文章标题</a></h3>
       <p class="card-excerpt" th:if="${not #strings.isEmpty(entry.status.excerpt)}"
          th:text="${entry.status.excerpt}">文章摘要</p>
+      <ul class="card-tags" aria-label="文章标签" th:if="${showTags && not #lists.isEmpty(entry.tags)}">
+        <li th:each="tag : ${entry.tags}">
+          <a class="chip" th:href="@{${tag.status.permalink}}">
+            <span aria-hidden="true">#</span>
+            <span th:text="${tag.spec.displayName}"></span>
+          </a>
+        </li>
+      </ul>
       <a class="card-more" th:href="@{${entry.status.permalink}}"
          th:aria-label="|继续阅读 ${entry.spec.title}|">继续阅读 <span aria-hidden="true">↗</span></a>
     </div>
