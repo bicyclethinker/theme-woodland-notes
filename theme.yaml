@@ -9,5 +9,5 @@ spec:
   description: 以手绘林野、天空与小黑猫为灵感的中文博客主题。
   settingName: woodland-notes-setting
   configMapName: woodland-notes-config
-  version: "1.0.0"
+  version: "1.1.0"
   requires: ">=2.27.3"

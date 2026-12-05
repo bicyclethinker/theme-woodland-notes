@@ -29,6 +29,8 @@ updateSchemeButton();
 const header = document.querySelector('[data-header]');
 const menuButton = header?.querySelector('[data-menu]');
 const navigation = header?.querySelector('.primary-nav');
+const accountMenu = header?.querySelector('[data-account]');
+const accountTrigger = accountMenu?.querySelector('summary');
 const mobile = matchMedia('(max-width: 780px)');
 
 function setMenu(open) {
@@ -51,8 +53,18 @@ function closeSubmenus() {
 menuButton?.addEventListener('click', () => {
   const open = !header.hasAttribute('data-open');
   setMenu(open);
-  if (open) navigation.querySelector('a')?.focus();
-  else closeSubmenus();
+  if (open) {
+    if (accountMenu) accountMenu.open = false;
+    navigation.querySelector('a')?.focus();
+  } else closeSubmenus();
+});
+accountMenu?.addEventListener('toggle', () => {
+  if (!accountMenu.open) return;
+  setMenu(false);
+  closeSubmenus();
+});
+accountMenu?.addEventListener('focusout', (event) => {
+  if (!accountMenu.contains(event.relatedTarget)) accountMenu.open = false;
 });
 mobile.addEventListener('change', () => {
   setMenu(false);
@@ -70,12 +82,18 @@ submenuButtons.forEach((button) => {
   });
 });
 document.addEventListener('pointerdown', (event) => {
+  if (accountMenu?.open && !accountMenu.contains(event.target)) accountMenu.open = false;
   if (header?.contains(event.target)) return;
   setMenu(false);
   closeSubmenus();
 });
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
+  if (accountMenu?.open) {
+    accountMenu.open = false;
+    accountTrigger.focus();
+    return;
+  }
   const closestSubmenu = document.activeElement?.closest('[data-submenu-open]');
   if (closestSubmenu) {
     const button = closestSubmenu.querySelector(':scope > [data-submenu]');

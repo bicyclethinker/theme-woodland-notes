@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- CategoryTreeVo.children 已按 Halo 的分类层级组织。 -->
+<ul class="category-tree" th:fragment="tree(items, compact)"
+    th:classappend="${compact ? 'category-tree-compact' : ''}">
+  <li th:each="entry : ${items}">
+    <a class="category-tree-link" th:href="@{${entry.status.permalink}}">
+      <span class="category-tree-name" th:text="${entry.spec.displayName}"></span>
+      <span class="category-tree-count" th:text="|${entry.postCount} 篇|"></span>
+    </a>
+    <p class="category-tree-description" th:if="${not compact && not #strings.isEmpty(entry.spec.description)}"
+       th:text="${entry.spec.description}"></p>
+    <th:block th:unless="${#lists.isEmpty(entry.children)}">
+      <ul th:replace="~{parts/categories :: tree(${entry.children}, ${compact})}"></ul>
+    </th:block>
+  </li>
+</ul>
+</body>
+</html>

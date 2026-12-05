@@ -1,0 +1,79 @@
+.reading-toc {
+  margin-block: 0 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.reading-toc summary {
+  min-height: 44px;
+  padding: .6rem 1rem;
+  border-radius: .85rem;
+  color: var(--deep);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.reading-toc summary::marker {
+  color: var(--accent);
+}
+
+.reading-toc nav {
+  padding: 0 .7rem .55rem;
+}
+
+.reading-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reading-toc ol ol {
+  margin-inline-start: .65rem;
+  padding-inline-start: .5rem;
+  border-inline-start: 1px solid var(--line);
+}
+
+.reading-toc a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .4rem .6rem;
+  border-radius: .45rem;
+  overflow-wrap: anywhere;
+}
+
+.reading-toc a:hover {
+  background: var(--surface);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+[data-reading-content] :is(h2, h3, h4, h5, h6)[id] {
+  scroll-margin-block-start: 1.5rem;
+}
+
+.reading-tags {
+  margin-block-start: 1.7rem;
+  padding-block-start: 1.05rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.reading-tags h2 {
+  margin: 0 0 .35rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.reading-tags .article-tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reading-tags .chip {
+  min-height: 44px;
+  gap: .3rem;
+}

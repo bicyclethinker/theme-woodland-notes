@@ -4,26 +4,19 @@
 <head><title th:text="|文章分类 · ${site.title}|">文章分类</title></head>
 <body>
 <section class="shell inner-page" th:fragment="content">
-  <header class="page-heading"><h1>文章分类</h1></header>
+  <header class="page-heading category-heading">
+    <h1>文章分类</h1>
+    <nav class="category-page-links" aria-label="其他浏览方式">
+      <a th:href="@{${site.routes.archivesUri}}">全部归档</a>
+      <a th:href="@{${site.routes.tagsUri}}">文章标签</a>
+    </nav>
+  </header>
   <div th:if="${#lists.isEmpty(categories)}">
     <div th:replace="~{parts/shared :: empty('这里还没有分类。')}"></div>
   </div>
-  <ul class="collection-grid" th:unless="${#lists.isEmpty(categories)}">
-    <th:block th:replace="~{:: categoryItems(${categories}, '')}"></th:block>
-  </ul>
+  <nav class="category-directory" aria-label="分类目录" th:unless="${#lists.isEmpty(categories)}">
+    <ul th:replace="~{parts/categories :: tree(${categories}, false)}"></ul>
+  </nav>
 </section>
-<th:block th:fragment="categoryItems(items, parent)">
-  <th:block th:each="category : ${items}">
-    <li>
-      <a class="collection-link" th:href="@{${category.status.permalink}}">
-        <span th:text="${category.spec.displayName}"></span>
-        <span th:if="${not #strings.isEmpty(parent)}" th:text="${parent}"></span>
-      </a>
-    </li>
-    <th:block th:unless="${#lists.isEmpty(category.children)}">
-      <th:block th:replace="~{:: categoryItems(${category.children}, ${category.spec.displayName})}"></th:block>
-    </th:block>
-  </th:block>
-</th:block>
 </body>
 </html>

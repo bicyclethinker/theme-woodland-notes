@@ -1,0 +1,92 @@
+.account-menu {
+  position: relative;
+}
+
+.account-trigger {
+  cursor: pointer;
+  list-style: none;
+}
+
+.account-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.account-trigger img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.account-trigger img + svg {
+  display: none;
+}
+
+.account-menu[open] .account-trigger {
+  background: var(--wash);
+  color: var(--accent);
+}
+
+.account-panel {
+  position: absolute;
+  z-index: 7;
+  inset: calc(100% + .5rem) 0 auto auto;
+  width: 11rem;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--surface);
+  box-shadow: 0 8px 22px var(--shadow);
+}
+
+.account-panel a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .35rem .65rem;
+  border-radius: .6rem;
+  color: var(--ink);
+  font-size: .94rem;
+}
+
+.account-panel a:hover {
+  background: var(--wash);
+  color: var(--deep);
+}
+
+.account-name {
+  margin: 0;
+  padding: .45rem .65rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 400px) {
+  .header-inner {
+    gap: .5rem;
+  }
+
+  .header-inner .brand {
+    min-width: 0;
+    gap: .35rem;
+    font-size: .9rem;
+    letter-spacing: 0;
+  }
+
+  .header-inner .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .header-inner .brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-tools {
+    gap: .2rem;
+  }
+}

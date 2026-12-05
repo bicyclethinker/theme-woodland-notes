@@ -9,6 +9,8 @@
   <th:block th:if="${head != null}"><th:block th:replace="${head}"></th:block></th:block>
   <link rel="icon" th:href="${site.favicon ?: #theme.assets('/cat.svg')}">
   <link rel="stylesheet" th:href="@{/assets/woodland.css(v=${theme.spec.version})}">
+  <link rel="stylesheet" th:href="@{/assets/account.css(v=${theme.spec.version})}">
+  <link rel="stylesheet" th:href="@{/assets/categories.css(v=${theme.spec.version})}">
   <script th:src="@{/assets/color.js(v=${theme.spec.version})}"></script>
   <script defer th:src="@{/assets/woodland.js(v=${theme.spec.version})}"></script>
 </head>
