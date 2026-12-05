@@ -49,3 +49,12 @@ spec:
               value: sky
             - label: 暮色浅紫
               value: dusk
+    - group: navigation
+      label: 网站导航
+      formSchema:
+        - $formkit: menuSelect
+          name: menu_name
+          label: 网站导航菜单
+          help: 在 Halo 的「菜单」中新建独立菜单，再在这里选择它。
+          multiple: false
+          value: ""
