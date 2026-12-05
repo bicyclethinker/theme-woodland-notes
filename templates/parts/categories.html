@@ -17,7 +17,7 @@
     <a class="category-tree-link" th:href="@{${entry.status.permalink}}"
        th:attr="aria-current=${entry.metadata.name == active ? 'page' : null}">
       <img th:if="${covers}" class="category-cover" alt="" width="480" height="120" loading="lazy" decoding="async"
-           th:src="${#strings.isEmpty(entry.spec.cover) ? #theme.assets('/cover-' + ((row.index % 3) + 1) + '.webp') : entry.spec.cover}">
+           th:src="${#strings.isEmpty(entry.spec.cover) ? #theme.assets('/cover-' + coverPool[row.index % #lists.size(coverPool)] + '.webp') : entry.spec.cover}">
       <span class="category-tree-name" th:text="${entry.spec.displayName}"></span>
       <span class="category-tree-count" th:text="|${entry.postCount} 篇|"></span>
     </a>

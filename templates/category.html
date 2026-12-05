@@ -26,7 +26,7 @@
       <h2 id="category-posts-title" class="category-content-title"
           th:text="|分类文章 · 共 ${posts.total} 篇|">分类文章</h2>
       <th:block th:unless="${#lists.isEmpty(posts.items)}">
-        <div th:replace="~{parts/journal :: cards(${posts.items}, true)}"></div>
+        <div th:replace="~{parts/journal :: cards(${posts}, true)}"></div>
       </th:block>
       <div th:if="${#lists.isEmpty(posts.items)}">
         <div th:replace="~{parts/shared :: empty('这里还没有文章。')}"></div>

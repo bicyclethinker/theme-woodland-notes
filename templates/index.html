@@ -31,7 +31,7 @@
       <a class="section-link" th:href="@{${site.routes.archivesUri}}">全部归档 <span aria-hidden="true">↗</span></a>
     </header>
     <th:block th:unless="${#lists.isEmpty(posts.items)}">
-      <div th:replace="~{parts/journal :: cards(${posts.items}, ${theme.config.home?.show_post_tags != false})}"></div>
+      <div th:replace="~{parts/journal :: cards(${posts}, ${theme.config.home?.show_post_tags != false})}"></div>
     </th:block>
     <div th:if="${#lists.isEmpty(posts.items)}">
       <div th:replace="~{parts/shared :: empty('林间还没有新手记。')}"></div>

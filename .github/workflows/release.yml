@@ -1,0 +1,56 @@
+name: Build and release Halo theme
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check theme scripts and package
+        run: |
+          for file in templates/assets/*.js; do node --check "$file"; done
+          python3 scripts/package_theme.py
+
+  release:
+    needs: check
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    concurrency: woodland-theme-releases
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish missing version downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t tags < <(git tag --list | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V)
+          for tag in "${tags[@]}"; do
+            file="theme-woodland-notes-${tag#v}.zip"
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$file"; then
+              continue
+            fi
+            source=$(mktemp -d)
+            git archive "$tag" | tar -x -C "$source"
+            python3 scripts/package_theme.py --source "$source" --output dist --tag "$tag"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "dist/$file"
+            else
+              latest=false
+              if [[ "$tag" == "${tags[-1]}" ]]; then latest=true; fi
+              gh release create "$tag" "dist/$file" --verify-tag --latest="$latest" \
+                --title "林间小记 ${tag#v}" --notes "在 Halo 控制台上传附件 $file 安装或升级。该版本的功能与兼容范围见标签内的 README.md 和 theme.yaml。"
+            fi
+          done

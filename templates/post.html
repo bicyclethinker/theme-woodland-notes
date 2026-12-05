@@ -42,6 +42,17 @@
         </li>
       </ul>
     </footer>
+    <th:block th:with="neighbors=${postFinder.cursor(post.metadata.name)}">
+      <nav class="post-neighbors" aria-label="相邻文章"
+           th:if="${neighbors != null && (neighbors.hasPrevious() || neighbors.hasNext())}">
+        <a rel="prev" th:if="${neighbors.hasPrevious()}" th:href="@{${neighbors.previous.status.permalink}}">
+          <span>← 上一篇</span><strong th:text="${neighbors.previous.spec.title}"></strong>
+        </a>
+        <a rel="next" th:if="${neighbors.hasNext()}" th:href="@{${neighbors.next.status.permalink}}">
+          <span>下一篇 →</span><strong th:text="${neighbors.next.spec.title}"></strong>
+        </a>
+      </nav>
+    </th:block>
   </article>
   <section class="reading-card article-comments" aria-label="评论" th:if="${haloCommentEnabled}">
     <halo:comment group="content.halo.run" kind="Post" th:attr="name=${post.metadata.name}" />

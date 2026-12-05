@@ -7,7 +7,7 @@
     <p th:if="${not #strings.isEmpty(description)}" th:text="${description}"></p>
   </header>
   <th:block th:unless="${#lists.isEmpty(result.items)}">
-    <div th:replace="~{parts/journal :: cards(${result.items}, false)}"></div>
+    <div th:replace="~{parts/journal :: cards(${result}, false)}"></div>
   </th:block>
   <div th:if="${#lists.isEmpty(result.items)}">
     <div th:replace="~{parts/shared :: empty('这里还没有文章。')}"></div>
@@ -15,13 +15,13 @@
   <nav th:replace="~{parts/shared :: pagination(${result})}"></nav>
 </section>
 
-<div class="post-grid" th:fragment="cards(items, showTags)">
-  <article class="post-card" th:each="entry, row : ${items}">
+<div class="post-grid" th:fragment="cards(result, showTags)" th:with="offset=${(result.page - 1) * result.size}">
+  <article class="post-card" th:each="entry, row : ${result.items}">
     <a class="card-art" tabindex="-1" th:href="@{${entry.status.permalink}}" th:aria-label="${entry.spec.title}">
       <img th:if="${not #strings.isEmpty(entry.spec.cover)}" th:src="${entry.spec.cover}"
            alt="" width="680" height="341" loading="lazy" decoding="async">
       <img th:unless="${not #strings.isEmpty(entry.spec.cover)}"
-           th:src="@{/assets/{name}(name=${'cover-' + ((row.index % 3) + 1) + '.webp'})}"
+           th:src="@{/assets/{name}(name=${'cover-' + coverPool[(offset + row.index) % #lists.size(coverPool)] + '.webp'})}"
            alt="" width="680" height="341" loading="lazy" decoding="async">
     </a>
     <div class="card-body">
@@ -44,8 +44,6 @@
           </a>
         </li>
       </ul>
-      <a class="card-more" th:href="@{${entry.status.permalink}}"
-         th:aria-label="|继续阅读 ${entry.spec.title}|">继续阅读 <span aria-hidden="true">↗</span></a>
     </div>
   </article>
 </div>

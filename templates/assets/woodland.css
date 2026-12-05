@@ -252,8 +252,8 @@ html:not([data-js]) .has-children:hover > .submenu { display: block; }
 .section-title { min-width: 0; display: flex; align-items: center; gap: .75rem; }
 .section-title h1, .section-title h2 { margin: 0; font-size: clamp(1.65rem, 3.1vw, 2.4rem); line-height: 1.2; font-weight: 800; letter-spacing: .015em; }
 .section-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; color: var(--accent); background: var(--wash); border-radius: 44% 56% 50% 46%; }
-.section-link, .card-more, .back-top { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; color: var(--accent); font-weight: 700; font-size: .92rem; }
-.section-link:hover, .card-more:hover, .back-top:hover { text-decoration: underline; text-underline-offset: .25em; }
+.section-link, .back-top { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; color: var(--accent); font-weight: 700; font-size: .92rem; }
+.section-link:hover, .back-top:hover { text-decoration: underline; text-underline-offset: .25em; }
 .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
 .post-card {
   position: relative;
@@ -305,7 +305,6 @@ html:not([data-js]) .has-children:hover > .submenu { display: block; }
   overflow-wrap: anywhere;
 }
 .card-tags .chip:hover { background: var(--wash); }
-.card-more { margin-top: auto; }
 .pagination { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 2rem; }
 .pagination a, .pagination span { display: inline-flex; min-height: 44px; padding: .45rem .85rem; align-items: center; }
 .pagination a { border: 1px solid var(--line); border-radius: 1.4rem; background: var(--surface); color: var(--deep); }

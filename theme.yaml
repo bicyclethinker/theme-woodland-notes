@@ -9,7 +9,10 @@ spec:
   description: 以手绘林野、天空与小黑猫为灵感的中文博客主题。
   settingName: woodland-notes-setting
   configMapName: woodland-notes-config
-  version: "1.7.0"
+  homepage: https://github.com/bicyclethinker/theme-woodland-notes
+  repo: https://github.com/bicyclethinker/theme-woodland-notes.git
+  issues: https://github.com/bicyclethinker/theme-woodland-notes/issues
+  version: "1.8.0"
   requires: ">=2.27.3"
   customTemplates:
     page:
