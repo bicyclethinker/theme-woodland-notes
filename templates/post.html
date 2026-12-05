@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:halo="https://www.halo.run"
+      th:replace="~{layout :: html(head=~{::title}, content=~{::content})}">
+<head><title th:text="|${post.spec.title} · ${site.title}|">文章 · 林间小记</title></head>
+<body>
+<div class="reading-page" th:fragment="content">
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a th:href="@{/}">首页</a>
+    <span aria-hidden="true">/</span>
+    <a th:href="@{${site.routes.archivesUri}}">归档</a>
+  </nav>
+  <article class="reading-card">
+    <header class="article-heading">
+      <h1 th:text="${post.spec.title}">文章标题</h1>
+      <div class="article-meta">
+        <time th:if="${post.spec.publishTime != null}" th:datetime="${post.spec.publishTime}"
+              th:text="${#temporals.format(post.spec.publishTime, 'yyyy.MM.dd')}"></time>
+        <a class="chip" th:each="category : ${post.categories}"
+           th:href="@{${category.status.permalink}}" th:text="${category.spec.displayName}"></a>
+      </div>
+    </header>
+    <img class="article-cover" th:if="${not #strings.isEmpty(post.spec.cover)}"
+         th:src="${post.spec.cover}" alt="" decoding="async">
+    <div class="prose" th:utext="${post.content.content}"></div>
+    <div class="article-tags" th:if="${not #lists.isEmpty(post.tags)}">
+      <a class="chip" th:each="tag : ${post.tags}" th:href="@{${tag.status.permalink}}"
+         th:text="|# ${tag.spec.displayName}|"></a>
+    </div>
+  </article>
+  <section class="reading-card article-comments" aria-label="评论" th:if="${haloCommentEnabled}">
+    <halo:comment group="content.halo.run" kind="Post" th:attr="name=${post.metadata.name}" />
+  </section>
+</div>
+</body>
+</html>

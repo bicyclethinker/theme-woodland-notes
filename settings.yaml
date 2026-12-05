@@ -1,0 +1,47 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: woodland-notes-setting
+spec:
+  forms:
+    - group: home
+      label: 首页首屏
+      formSchema:
+        - $formkit: checkbox
+          name: show_hero
+          label: 显示首页首屏插画
+          value: true
+        - $formkit: text
+          name: title_first
+          label: 首屏标题第一行
+          value: 在林间，
+        - $formkit: text
+          name: title_second
+          label: 首屏标题第二行
+          value: 慢慢写。
+        - $formkit: textarea
+          name: description
+          label: 首屏简介
+          value: |-
+            沿着林间小径，收集日常里的光。
+            这里有随笔、阅读笔记，还有一只小黑猫。
+        - $formkit: attachment
+          name: hero_image
+          label: 更换首屏插画
+          help: 留空时使用主题自带的林间插画。
+          accepts:
+            - image/*
+    - group: appearance
+      label: 外观
+      formSchema:
+        - $formkit: select
+          name: palette
+          label: 主题配色
+          value: forest
+          options:
+            - label: 林间青绿
+              value: forest
+            - label: 山间晴蓝
+              value: sky
+            - label: 暮色浅紫
+              value: dusk

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(head=~{::title}, content=~{::content})}">
+<head><title th:text="|${error.status} · ${site.title}|">页面暂时不可用</title></head>
+<body>
+<section class="shell inner-page error-page" th:fragment="content">
+  <div class="page-heading">
+    <h1 th:text="${error.status == 404 ? '这条小径走到尽头了' : '页面暂时无法打开'}">这条小径走到尽头了</h1>
+    <p th:text="${error.status == 404 ? '链接可能已移动，你可以返回首页继续浏览。' : '请稍后重试，或从首页重新进入。'}"></p>
+    <a class="section-link" th:href="@{/}">返回首页</a>
+  </div>
+</section>
+</body>
+</html>

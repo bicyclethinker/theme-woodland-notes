@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:halo="https://www.halo.run"
+      th:replace="~{layout :: html(head=~{::title}, content=~{::content})}">
+<head><title th:text="|${singlePage.spec.title} · ${site.title}|">页面 · 林间小记</title></head>
+<body>
+<div class="reading-page" th:fragment="content">
+  <nav class="breadcrumb" aria-label="面包屑"><a th:href="@{/}">首页</a></nav>
+  <article class="reading-card">
+    <header class="article-heading">
+      <h1 th:text="${singlePage.spec.title}">页面标题</h1>
+    </header>
+    <img class="article-cover" th:if="${not #strings.isEmpty(singlePage.spec.cover)}"
+         th:src="${singlePage.spec.cover}" alt="" decoding="async">
+    <div class="prose" th:utext="${singlePage.content.content}"></div>
+  </article>
+  <section class="reading-card article-comments" aria-label="评论" th:if="${haloCommentEnabled}">
+    <halo:comment group="content.halo.run" kind="SinglePage" th:attr="name=${singlePage.metadata.name}" />
+  </section>
+</div>
+</body>
+</html>

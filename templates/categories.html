@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(head=~{::title}, content=~{::content})}">
+<head><title th:text="|文章分类 · ${site.title}|">文章分类</title></head>
+<body>
+<section class="shell inner-page" th:fragment="content">
+  <header class="page-heading"><h1>文章分类</h1></header>
+  <div th:if="${#lists.isEmpty(categories)}">
+    <div th:replace="~{parts/shared :: empty('这里还没有分类。')}"></div>
+  </div>
+  <ul class="collection-grid" th:unless="${#lists.isEmpty(categories)}">
+    <th:block th:replace="~{:: categoryItems(${categories}, '')}"></th:block>
+  </ul>
+</section>
+<th:block th:fragment="categoryItems(items, parent)">
+  <th:block th:each="category : ${items}">
+    <li>
+      <a class="collection-link" th:href="@{${category.status.permalink}}">
+        <span th:text="${category.spec.displayName}"></span>
+        <span th:if="${not #strings.isEmpty(parent)}" th:text="${parent}"></span>
+      </a>
+    </li>
+    <th:block th:unless="${#lists.isEmpty(category.children)}">
+      <th:block th:replace="~{:: categoryItems(${category.children}, ${category.spec.displayName})}"></th:block>
+    </th:block>
+  </th:block>
+</th:block>
+</body>
+</html>

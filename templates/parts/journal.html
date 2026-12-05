@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<section class="shell inner-page" th:fragment="listing(heading, description, result)">
+  <header class="page-heading">
+    <h1 th:text="${heading}"></h1>
+    <p th:if="${not #strings.isEmpty(description)}" th:text="${description}"></p>
+  </header>
+  <th:block th:unless="${#lists.isEmpty(result.items)}">
+    <div th:replace="~{parts/journal :: cards(${result.items})}"></div>
+  </th:block>
+  <div th:if="${#lists.isEmpty(result.items)}">
+    <div th:replace="~{parts/shared :: empty('这里还没有文章。')}"></div>
+  </div>
+  <nav th:replace="~{parts/shared :: pagination(${result})}"></nav>
+</section>
+
+<div class="post-grid" th:fragment="cards(items)">
+  <article class="post-card" th:each="entry, row : ${items}">
+    <a class="card-art" tabindex="-1" th:href="@{${entry.status.permalink}}" th:aria-label="${entry.spec.title}">
+      <img th:if="${not #strings.isEmpty(entry.spec.cover)}" th:src="${entry.spec.cover}"
+           alt="" width="680" height="341" loading="lazy" decoding="async">
+      <img th:unless="${not #strings.isEmpty(entry.spec.cover)}"
+           th:src="@{/assets/{name}(name=${'cover-' + ((row.index % 3) + 1) + '.webp'})}"
+           alt="" width="680" height="341" loading="lazy" decoding="async">
+    </a>
+    <div class="card-body">
+      <div class="card-meta">
+        <a class="chip" th:if="${not #lists.isEmpty(entry.categories)}"
+           th:href="@{${entry.categories[0].status.permalink}}"
+           th:text="${entry.categories[0].spec.displayName}">随笔</a>
+        <time th:if="${entry.spec.publishTime != null}"
+              th:attr="datetime=${entry.spec.publishTime}"
+              th:text="${#temporals.format(entry.spec.publishTime, 'yyyy.MM.dd')}">2026.11.28</time>
+      </div>
+      <h3 class="card-title"><a th:href="@{${entry.status.permalink}}" th:text="${entry.spec.title}">文章标题</a></h3>
+      <p class="card-excerpt" th:if="${not #strings.isEmpty(entry.status.excerpt)}"
+         th:text="${entry.status.excerpt}">文章摘要</p>
+      <a class="card-more" th:href="@{${entry.status.permalink}}"
+         th:aria-label="|继续阅读 ${entry.spec.title}|">继续阅读 <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+</div>
+</body>
+</html>

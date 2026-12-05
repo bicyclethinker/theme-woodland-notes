@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(head=~{::title}, content=~{parts/journal :: listing(|# ${tag.spec.displayName}|, null, ${posts})})}">
+<head><title th:text="|${tag.spec.displayName} · ${site.title}|">标签</title></head>
+<body></body>
+</html>
