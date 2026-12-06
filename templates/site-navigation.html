@@ -42,9 +42,11 @@
                      description=${#annotations.getOrDefault(item, 'woodland-notes/directory-description', '')},
                      children=${(item.children ?: {}).?[#annotations.getOrDefault(#this, 'woodland-notes/directory-visibility', 'show') != 'hide']},
                      group=${not #lists.isEmpty(children)},
+                     project=${group && #annotations.getOrDefault(item, 'woodland-notes/directory-layout', 'group') == 'project'},
                      linked=${href != '#' && href matches directoryLinkPattern && not #strings.isEmpty(name)}">
     <li class="site-directory-item" th:if="${linked || group}"
-        th:classappend="${group ? 'site-directory-group' : ''}">
+        th:classappend="${group ? (project ? 'site-directory-group site-directory-project' : 'site-directory-group') : ''}">
+      <span class="site-directory-project-kicker" th:if="${project}">项目站点</span>
       <a class="site-directory-link" th:if="${linked}" th:href="@{${href}}" th:target="${target}"
          th:rel="${target == '_blank' ? 'noopener noreferrer' : null}"
          th:aria-label="${target == '_blank' ? name + '（在新标签页打开）' : null}">

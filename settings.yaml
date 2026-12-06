@@ -182,6 +182,6 @@ spec:
         - $formkit: menuSelect
           name: menu_name
           label: 网站导航菜单
-          help: 在 Halo 的「菜单」中新建独立菜单，再在这里选择它。
+          help: 在 Halo 的「菜单」中新建独立菜单，再在这里选择它。编辑菜单项的元数据可选择「项目卡片」，将子菜单集中为同一项目的多个网站入口。
           multiple: false
           value: ""

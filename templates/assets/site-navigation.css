@@ -146,6 +146,62 @@
   border-radius: 0;
 }
 
+/* A project keeps its related entry points in one card. Categories retain
+   their full-width layout and can contain both projects and single links. */
+.site-directory-links:has(> .site-directory-project) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+}
+
+.site-directory-links > .site-directory-project {
+  grid-column: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--surface);
+  box-shadow: 0 3px 10px var(--shadow);
+}
+
+.site-directory-project-kicker {
+  display: block;
+  margin-bottom: .5rem;
+  color: var(--muted);
+  font-size: .75rem;
+  letter-spacing: .08em;
+}
+
+.site-directory-project > .site-directory-group-name,
+.site-directory-project > .site-directory-link {
+  margin-bottom: 1rem;
+  padding: 0;
+  font-size: 1.15rem;
+}
+
+.site-directory-project > .site-directory-links {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.site-directory-project > .site-directory-links > .site-directory-item {
+  border-top: 1px solid var(--line);
+}
+
+.site-directory-project > .site-directory-links > .site-directory-item > .site-directory-link {
+  min-height: 4rem;
+  height: auto;
+  padding: .8rem .5rem;
+  border-color: transparent;
+  border-radius: .6rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-directory-project > .site-directory-links > .site-directory-item > .site-directory-link:hover,
+.site-directory-project > .site-directory-links > .site-directory-item > .site-directory-link:focus-visible {
+  background: var(--wash);
+  border-color: var(--accent);
+}
+
 @media (max-width: 44rem) {
   .site-directory-heading {
     grid-template-columns: minmax(0, 1fr);

@@ -7,6 +7,16 @@ spec:
     group: ""
     kind: MenuItem
   formSchema:
+    - $formkit: select
+      name: woodland-notes/directory-layout
+      label: 网站导航显示方式
+      help: 项目卡片将下级菜单集中展示为该项目的网站入口；可放在分类分组下。网站数量不限，拖动子菜单即可排序。
+      value: group
+      options:
+        - label: 普通链接 / 分类分组（兼容原有导航）
+          value: group
+        - label: 项目卡片（包含多个网站）
+          value: project
     - $formkit: attachment
       name: woodland-notes/directory-icon
       label: 网站导航图标
