@@ -12,7 +12,7 @@ spec:
   homepage: https://github.com/bicyclethinker/theme-woodland-notes
   repo: https://github.com/bicyclethinker/theme-woodland-notes.git
   issues: https://github.com/bicyclethinker/theme-woodland-notes/issues
-  version: "1.9.0"
+  version: "1.10.0"
   requires: ">=2.27.3"
   customTemplates:
     page:

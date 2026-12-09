@@ -75,6 +75,18 @@
   text-underline-offset: .18em;
 }
 
+.reading-toc a[aria-current="location"] {
+  background: var(--surface);
+  color: var(--deep);
+  font-weight: 750;
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.reading-toc a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
 [data-reading-content] :is(h1, h2, h3, h4, h5, h6)[id] {
   scroll-margin-block-start: 1.5rem;
 }
